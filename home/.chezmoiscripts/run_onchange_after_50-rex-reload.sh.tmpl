@@ -1,0 +1,16 @@
+{{- if eq .platform "macos" -}}
+#!/bin/bash
+# Runs again when one of these changes:
+# init.lua {{ include "dot_config/rex/init.lua" | sha256sum }}
+# keys.lua {{ include "dot_config/rex/keys.lua" | sha256sum }}
+set -euo pipefail
+export PATH="{{ template "brew-prefix" . }}/bin:$HOME/.local/bin:$PATH"
+
+if ! command -v rex >/dev/null; then
+  echo "The rex command is not on PATH. Run 'rex config reload' in a Rex terminal."
+  exit 0
+fi
+rex config check
+# Fails when no Rex server is running; it reads the file when it starts.
+rex config reload || true
+{{- end }}

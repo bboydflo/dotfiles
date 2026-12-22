@@ -1,0 +1,11 @@
+{{- if ne .platform "omarchy" -}}
+#!/bin/bash
+# Runs again when tmux.conf changes: {{ include "dot_config/tmux/tmux.conf" | sha256sum }}
+set -euo pipefail
+{{- if eq .platform "macos" }}
+export PATH="{{ template "brew-prefix" . }}/bin:$PATH"
+{{- end }}
+
+command -v tmux >/dev/null || exit 0
+~/.config/tmux/plugins/tpm/bin/install_plugins
+{{- end }}

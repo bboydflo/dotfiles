@@ -1,0 +1,43 @@
+{{- /* The package lists are inlined, so the script runs again whenever one changes. */ -}}
+{{- $packages := joinPath .chezmoi.workingTree "packages" -}}
+{{- if eq .platform "macos" -}}
+{{- $profileFile := joinPath $packages (printf "Brewfile.%s" .profile) -}}
+#!/bin/bash
+set -euo pipefail
+[ -z "${DOTFILES_SKIP_PACKAGES:-}" ] || exit 0
+
+brew={{ template "brew-prefix" . }}/bin/brew
+if [ ! -x "$brew" ]; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$("$brew" shellenv)"
+
+brew bundle --file=- <<'EOF'
+{{ include (joinPath $packages "Brewfile") }}
+{{- if stat $profileFile }}
+{{ include $profileFile }}
+{{- end }}
+EOF
+
+# Needs an App Store login, so a failure here must not block the rest.
+brew bundle --file=- <<'EOF' ||
+{{ include (joinPath $packages "Brewfile.mas") }}
+EOF
+  echo "App Store apps were not all installed. Sign in to the App Store, then run: brew bundle --file={{ joinPath $packages "Brewfile.mas" }}" >&2
+{{- else if or (eq .platform "arch") (eq .platform "omarchy") -}}
+#!/bin/bash
+set -euo pipefail
+[ -z "${DOTFILES_SKIP_PACKAGES:-}" ] || exit 0
+
+mapfile -t packages < <(grep -o '^[^#[:space:]]\+' <<'EOF'
+{{ include (joinPath $packages "arch.txt") }}
+EOF
+)
+mapfile -t missing < <(pacman -T "${packages[@]}")
+if ((${#missing[@]})); then
+  sudo pacman -S --needed "${missing[@]}"
+fi
+{{- else -}}
+#!/bin/sh
+echo "No package list for this distribution. See packages/arch.txt for what the config uses."
+{{- end }}

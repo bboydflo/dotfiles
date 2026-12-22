@@ -1,0 +1,34 @@
+{{- if eq .platform "macos" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Finder
+defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+defaults write com.apple.finder AppleShowAllFiles -bool false
+defaults write com.apple.finder DisableAllAnimations -bool true
+defaults write com.apple.finder ShowPathbar -bool true
+defaults write com.apple.finder ShowStatusBar -bool true
+
+# Dock
+defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock launchanim -bool false
+
+# Windows and dialogs
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
+defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false
+# Tab reaches every control in dialogs
+defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
+# Font smoothing on non-Apple displays
+defaults write NSGlobalDomain AppleFontSmoothing -int 2
+
+# Tap to click
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+
+# macOS blocks this one unless the terminal has Full Disk Access
+defaults write com.apple.Safari IncludeInternalDebugMenu -bool true ||
+  echo "Skipped Safari's debug menu: the terminal needs Full Disk Access" >&2
+
+for app in Dock Finder SystemUIServer; do
+  killall "$app" >/dev/null 2>&1 || true
+done
+{{- end }}

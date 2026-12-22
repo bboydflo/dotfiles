@@ -1,0 +1,22 @@
+{{- /* Omarchy keeps bash as the login shell and starts fish from ghostty. */ -}}
+{{- if ne .platform "omarchy" -}}
+#!/bin/bash
+set -euo pipefail
+user=$(id -un)
+{{- if eq .platform "macos" }}
+fish={{ template "brew-prefix" . }}/bin/fish
+current=$(dscl . -read "/Users/$user" UserShell | awk '{print $2}')
+{{- else }}
+fish=$(command -v fish || true)
+current=$(getent passwd "$user" | cut -d: -f7)
+{{- end }}
+
+[ -x "$fish" ] || exit 0
+[ "$current" != "$fish" ] || exit 0
+
+echo "Making fish the login shell"
+{
+  { grep -qxF "$fish" /etc/shells || echo "$fish" | sudo tee -a /etc/shells >/dev/null; } &&
+    sudo chsh -s "$fish" "$user"
+} || echo "Could not change the login shell. The next chezmoi apply tries again." >&2
+{{- end }}

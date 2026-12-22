@@ -1,0 +1,30 @@
+# Shell and prompt
+fish
+starship
+tmux
+zoxide
+
+# Command line tools
+bat
+chezmoi
+eza
+fd
+fzf
+jq
+neovim
+ripgrep
+yazi
+
+# Git
+git
+git-delta
+git-lfs
+github-cli
+lazygit
+
+# Languages
+uv
+
+# Terminal
+ghostty
+ttf-jetbrains-mono-nerd

@@ -1,0 +1,7 @@
+# https://apps.apple.com/dk/app/id<number>
+brew "mas"
+mas "Hidden Bar", id: 1452453066
+mas "MonitorControl Lite", id: 1595464182
+mas "Command X", id: 6448461551
+mas "Remote Mouse", id: 403195710
+mas "Amphetamine", id: 937984704

@@ -1,0 +1,56 @@
+tap "nvie/tap"
+
+# Shell and prompt
+brew "fish"
+brew "starship"
+brew "tmux"
+brew "zoxide"
+
+# Command line tools
+brew "bat"
+brew "chezmoi"
+brew "coreutils" # Those that come with macOS are outdated
+brew "eza"
+brew "fd"
+brew "fzf"
+brew "gum"
+brew "jq"
+brew "mole"
+brew "neovim"
+brew "ripgrep"
+brew "sad"
+brew "shellcheck"
+brew "tlrc"
+brew "tree"
+brew "watch"
+brew "yazi"
+
+# Git
+brew "gh"
+brew "git"
+brew "git-delta"
+brew "git-lfs"
+brew "lazygit"
+brew "nvie/tap/git-toolbelt"
+
+# Languages
+brew "uv"
+brew "vite-plus"
+
+# Terminals and fonts
+cask "rex-app"
+cask "ghostty"
+cask "font-jetbrains-mono-nerd-font"
+
+# Apps
+cask "bitwarden"
+cask "clipy"
+cask "firefox"
+cask "flux-app"
+cask "kap"
+cask "karabiner-elements"
+cask "qlmarkdown"
+cask "raycast"
+cask "syntax-highlight"
+cask "visual-studio-code"
+cask "vlc"
