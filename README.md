@@ -36,7 +36,7 @@ Then:
 - **Vite+** manages Node.js and package managers. Homebrew installs it on macOS; run `vp` once to finish the setup. On Linux: `curl -fsSL https://vite.plus | bash`.
 - **SSH key**: `ssh-keygen -t ed25519 -C "<email>"`, then `ssh-add ~/.ssh/id_ed25519` (on macOS add `--apple-use-keychain`), then `gh ssh-key add ~/.ssh/id_ed25519.pub`. Hosts for one machine go in `~/.ssh/config.d/`.
 - **Rex**: set the theme and font in the app (`cmd+,`).
-- **Tinycast** replaces Raycast. In its welcome screen, pick the launcher shortcut, turn on Launch at login and import a Raycast `.rayconfig` export if you have one. Turn on **Settings → Window Management**: the Hyper-key window shortcuts in Karabiner call `tinycast://window-command/…` links, and each one asks once; choose **Always Allow**. On a Mac that still has Raycast: `brew uninstall --cask raycast`.
+- **Tinycast** replaces Raycast. In its welcome screen, pick the launcher shortcut, turn on Launch at login and import a Raycast `.rayconfig` export if you have one. Turn on **Settings → Window Management** and give Tinycast Accessibility access: the Hyper-key window shortcuts in Karabiner call `tinycast://window-command/…` links, and each one asks once; choose **Always Allow**. On a Mac that still has Raycast: `brew uninstall --cask raycast`.
 - **Work profile on Linux**: install [Git Credential Manager](https://github.com/git-ecosystem/git-credential-manager) yourself; git uses it for non-GitHub hosts.
 
 ### Moving a Mac from the old layout

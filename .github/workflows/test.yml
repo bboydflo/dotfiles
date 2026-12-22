@@ -49,6 +49,7 @@ jobs:
           chezmoi verify --exclude scripts
 
   linux:
+    name: linux (${{ matrix.platform }})
     strategy:
       fail-fast: false
       matrix:
