@@ -1,0 +1,78 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  INIT: >-
+    --promptChoice Profile=personal
+    --promptString "Git name=Test User"
+    --promptString "Git email=test@example.com"
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    env:
+      DOTFILES_SKIP_PACKAGES: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that every Homebrew package can still be installed
+        run: |
+          brew tap nvie/tap
+          check() {
+            brew info --json=v2 "--$1" "$2" |
+              jq -e 'all((.formulae + .casks)[]; .disabled | not)' >/dev/null ||
+              { echo "::error::$2 is missing or disabled"; return 1; }
+          }
+          status=0
+          for file in packages/Brewfile*; do
+            while read -r name; do check formula "$name" || status=1; done < <(brew bundle list --formula --file="$file")
+            while read -r name; do check cask "$name" || status=1; done < <(brew bundle list --cask --file="$file")
+          done
+          exit $status
+      - run: brew install chezmoi fish tmux starship zoxide fzf eza bat shellcheck
+      - run: brew install --cask rex-app ghostty
+      - run: bash tests/render.sh
+      - run: eval chezmoi init --apply --force --source "$PWD" "$INIT"
+      - run: test "$(chezmoi execute-template '{{ .platform }}')" = macos
+      - name: Start the shells and tmux
+        run: |
+          fish -lic 'type -q starship; and functions -q tat; and status is-login'
+          zsh -lic true
+          tmux -L ci new-session -d
+          tmux -L ci show -gv default-shell | grep fish
+          chezmoi verify --exclude scripts
+
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: archlinux:latest
+            platform: arch
+            setup: pacman -Syu --noconfirm --needed sudo git chezmoi zsh shellcheck
+          - image: ubuntu:latest
+            platform: linux
+            setup: >-
+              apt-get update && apt-get install -y sudo git curl fish tmux zsh shellcheck &&
+              sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    steps:
+      - run: ${{ matrix.setup }}
+      - uses: actions/checkout@v4
+      - name: Accept pacman's prompts
+        if: startsWith(matrix.image, 'archlinux')
+        run: sed -i 's/^#\?NoConfirm.*//; s/^\[options\]/[options]\nNoConfirm/' /etc/pacman.conf
+      - run: eval chezmoi init --apply --force --source "$PWD" "$INIT"
+      - run: test "$(chezmoi execute-template '{{ .platform }}')" = ${{ matrix.platform }}
+      - run: bash tests/render.sh
+      - name: Start the shells and tmux
+        run: |
+          fish -lic 'functions -q tat'
+          zsh -lic true
+          tmux -L ci new-session -d
+          tmux -L ci show -gv default-shell | grep fish
+          chezmoi verify --exclude scripts
