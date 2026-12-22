@@ -1,0 +1,20 @@
+# Fallback shell; fish is the primary one.
+export LANG="${LANG:-en_US.UTF-8}"
+typeset -U path PATH
+export PATH="$HOME/.local/bin:$PATH"
+
+[ -f ~/.config/vite-plus/env ] && . ~/.config/vite-plus/env
+
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt share_history hist_ignore_all_dups
+autoload -Uz compinit && compinit
+
+has() { command -v "$1" >/dev/null; }
+has starship && eval "$(starship init zsh)"
+has zoxide && eval "$(zoxide init zsh --cmd cd)"
+has fzf && source <(fzf --zsh 2>/dev/null) # needs fzf 0.48 or later
+has eza && alias ls='eza -lh --group-directories-first --icons=auto' ll='eza -lg --icons=auto'
+has bat && alias cat='bat --style=numbers --paging=never'
+unfunction has
