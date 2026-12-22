@@ -1,0 +1,8 @@
+Include config.d/*
+
+Host *
+  AddKeysToAgent yes
+{{- if eq .platform "macos" }}
+  UseKeychain yes
+{{- end }}
+  IdentityFile ~/.ssh/id_ed25519

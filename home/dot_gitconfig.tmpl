@@ -1,0 +1,63 @@
+[user]
+	name = {{ .name }}
+	email = {{ .email }}
+
+[init]
+	defaultBranch = main
+[push]
+	default = current
+	autoSetupRemote = true
+[pull]
+	rebase = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[branch]
+	sort = -committerdate
+[submodule]
+	recurse = true
+
+# Falls back to plain output where delta is not installed
+[core]
+	pager = "if command -v delta >/dev/null; then delta; else less; fi"
+[interactive]
+	diffFilter = "if command -v delta >/dev/null; then delta --color-only; else cat; fi"
+[delta]
+	navigate = true
+
+[alias]
+	amend = commit --amend --reuse-message=HEAD
+	glg = log --oneline --decorate --all --graph
+	changelog = log origin..HEAD --format='* %s%n%w(,4,4)%+b'
+	workon = "!f(){ git fetch && git checkout -b \"$1\" $(git symbolic-ref refs/remotes/origin/HEAD | sed \"s@^refs/remotes/@@\"); };f"
+	refresh = "!f(){ git fetch && git rebase --autostash $(git symbolic-ref refs/remotes/origin/HEAD | sed \"s@^refs/remotes/@@\"); };f"
+	cleanup-merged = "!f(){ git fetch && git branch --merged | grep -vE '^[*+]|^ *(main|master)$' | xargs git branch --delete; };f"
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+{{ if eq .profile "work" }}
+# Git Credential Manager for work hosts (Azure DevOps and others)
+[credential]
+	helper =
+	helper = {{ if eq .platform "macos" }}/usr/local/share/gcm-core/git-credential-manager{{ else }}manager{{ end }}
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+{{ end -}}
+# GitHub uses the gh login. The empty helper drops any helper set above.
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
