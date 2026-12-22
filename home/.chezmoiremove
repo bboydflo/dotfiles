@@ -1,0 +1,15 @@
+{{ if eq .platform "macos" }}
+# Files deployed by the old layout of this repo. Delete this file once every
+# Mac has been migrated.
+.config/alacritty
+.profile
+.config/dotfiles
+.config/fish/conf.d/config-osx.fish
+.config/fish/custom-scripts
+.config/starship
+.config/tmux/tmux-powerline
+.config/tmux/tmux-powerline.conf
+.config/tmux/tmux-solarized-dark.conf
+.tmux-powerlinerc
+readme.md
+{{ end }}

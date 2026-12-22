@@ -1,0 +1,12 @@
+{{ if ne .platform "macos" }}
+.config/karabiner
+.config/rex
+.zprofile
+{{ end }}
+
+{{ if eq .platform "omarchy" }}
+# Omarchy ships and updates its own tmux config.
+.config/tmux
+{{ else }}
+.config/fish/conf.d/omarchy.fish
+{{ end }}
