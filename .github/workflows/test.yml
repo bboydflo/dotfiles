@@ -17,10 +17,11 @@ jobs:
     env:
       DOTFILES_SKIP_PACKAGES: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check that every Homebrew package can still be installed
         run: |
           brew tap nvie/tap
+          brew trust --formula nvie/tap/git-toolbelt
           check() {
             brew info --json=v2 "--$1" "$2" |
               jq -e 'all((.formulae + .casks)[]; .disabled | not)' >/dev/null ||
@@ -62,11 +63,9 @@ jobs:
     container: ${{ matrix.image }}
     steps:
       - run: ${{ matrix.setup }}
-      - uses: actions/checkout@v4
-      - name: Accept pacman's prompts
-        if: startsWith(matrix.image, 'archlinux')
-        run: sed -i 's/^#\?NoConfirm.*//; s/^\[options\]/[options]\nNoConfirm/' /etc/pacman.conf
-      - run: eval chezmoi init --apply --force --source "$PWD" "$INIT"
+      - uses: actions/checkout@v5
+      - name: Apply, answering yes to pacman's prompt
+        run: yes | eval chezmoi init --apply --force --source "$PWD" "$INIT"
       - run: test "$(chezmoi execute-template '{{ .platform }}')" = ${{ matrix.platform }}
       - run: bash tests/render.sh
       - name: Start the shells and tmux

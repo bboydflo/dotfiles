@@ -31,7 +31,7 @@ brew "git"
 brew "git-delta"
 brew "git-lfs"
 brew "lazygit"
-brew "nvie/tap/git-toolbelt"
+brew "nvie/tap/git-toolbelt", trusted: true # Homebrew 6 loads third-party formulae only once trusted
 
 # Languages
 brew "uv"
