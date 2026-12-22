@@ -1,0 +1,66 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- if eq .platform "omarchy" -}}
+{{- /* Omarchy owns this file and its font and theme tools edit it, so only make fish the command. */ -}}
+{{- $base := .chezmoi.stdin -}}
+{{- $default := "/usr/share/omarchy/config/ghostty/config" -}}
+{{- if and (not $base) (stat $default) }}{{ $base = include $default }}{{ end -}}
+{{- if regexMatch `(?m)^command = ` $base -}}
+{{ $base | replaceAllRegex `(?m)^command = .*$` "command = fish" }}
+{{- else -}}
+{{ $base | trimSuffix "\n" }}
+# Launch fish in new windows; the login shell stays bash.
+command = fish
+{{ end -}}
+{{- else -}}
+theme = Ayu
+
+font-family = "JetBrainsMono Nerd Font Mono"
+font-size = 14
+
+cursor-style = block
+cursor-style-blink = false
+mouse-hide-while-typing = true
+
+background-opacity = 0.75
+background-blur = 20
+
+working-directory = home
+command = fish
+
+window-padding-x = 16
+window-padding-y = 8
+{{- if eq .platform "macos" }}
+
+# disables the native tabs
+macos-titlebar-style = hidden
+macos-non-native-fullscreen = true
+
+# tmux shortcuts: each sends the prefix (Ctrl+b, \x02) and a key
+{{- range $n := list "1" "2" "3" "4" "5" "6" "7" "8" "9" }}
+keybind = super+digit_{{ $n }}=text:\x02{{ $n }}
+{{- end }}
+# next / previous window
+keybind = super+shift+arrow_right=text:\x02n
+keybind = super+shift+arrow_left=text:\x02p
+# split right / down
+keybind = super+backslash=text:\x02\\
+keybind = super+alt+backslash=text:\x02-
+# new window, close pane
+keybind = super+t=text:\x02c
+keybind = super+w=text:\x02x
+# focus pane
+keybind = super+arrow_up=text:\x02\x1b[A
+keybind = super+arrow_down=text:\x02\x1b[B
+keybind = super+arrow_right=text:\x02\x1b[C
+keybind = super+arrow_left=text:\x02\x1b[D
+# rename session / window
+keybind = super+period=text:\x02$
+keybind = super+comma=text:\x02,
+# session tree, zoom pane, detach, reload config, copy mode
+keybind = super+j=text:\x02j
+keybind = super+z=text:\x02z
+keybind = super+d=text:\x02d
+keybind = super+r=text:\x02R
+keybind = super+bracket_left=text:\x02[
+{{- end }}
+{{ end -}}
