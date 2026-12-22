@@ -35,6 +35,8 @@ jobs:
           exit $status
       - run: brew install chezmoi fish tmux starship zoxide fzf eza bat shellcheck
       - run: brew install --cask rex-app ghostty
+      # The cask does not link the ghostty command, so the config check would be skipped
+      - run: echo /Applications/Ghostty.app/Contents/MacOS >> "$GITHUB_PATH"
       - run: bash tests/render.sh
       - run: eval chezmoi init --apply --force --source "$PWD" "$INIT"
       - run: test "$(chezmoi execute-template '{{ .platform }}')" = macos
