@@ -4,6 +4,8 @@ Managed with [chezmoi](https://www.chezmoi.io/). One repo for macOS, Omarchy, Ar
 
 ## Set up a machine
 
+`chezmoi init` clones this repo (from `github.com/bboydflo/dotfiles`) into `~/development/dotfiles`, so no separate `git clone` is needed. If you already have a checkout somewhere else, pass that path to `--source`.
+
 **macOS**
 
 ```sh
