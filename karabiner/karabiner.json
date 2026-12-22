@@ -72,7 +72,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/previous-display"
+                    "shell_command": "open -g tinycast://window-command/previous-display"
                   }
                 ]
               },
@@ -91,7 +91,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/next-display"
+                    "shell_command": "open -g tinycast://window-command/next-display"
                   }
                 ]
               },
@@ -110,7 +110,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/previous-desktop"
+                    "shell_command": "open -g tinycast://window-command/previous-space"
                   }
                 ]
               },
@@ -129,7 +129,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/next-desktop"
+                    "shell_command": "open -g tinycast://window-command/next-space"
                   }
                 ]
               },
@@ -148,7 +148,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/maximize"
+                    "shell_command": "open -g tinycast://window-command/maximize"
                   }
                 ]
               },
@@ -167,7 +167,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/right-half"
+                    "shell_command": "open -g tinycast://window-command/right-half"
                   }
                 ]
               },
@@ -186,7 +186,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/first-third"
+                    "shell_command": "open -g tinycast://window-command/first-third"
                   }
                 ]
               },
@@ -205,7 +205,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/center-third"
+                    "shell_command": "open -g tinycast://window-command/center-third"
                   }
                 ]
               },
@@ -224,7 +224,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/last-third"
+                    "shell_command": "open -g tinycast://window-command/last-third"
                   }
                 ]
               },
@@ -243,7 +243,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/first-two-thirds"
+                    "shell_command": "open -g tinycast://window-command/first-two-thirds"
                   }
                 ]
               },
@@ -262,7 +262,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/last-two-thirds"
+                    "shell_command": "open -g tinycast://window-command/last-two-thirds"
                   }
                 ]
               },
@@ -281,7 +281,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/left-half"
+                    "shell_command": "open -g tinycast://window-command/left-half"
                   }
                 ]
               },
@@ -300,7 +300,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/left-half"
+                    "shell_command": "open -g tinycast://window-command/left-half"
                   }
                 ]
               },
@@ -319,7 +319,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/right-half"
+                    "shell_command": "open -g tinycast://window-command/right-half"
                   }
                 ]
               },
@@ -338,7 +338,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/bottom-half"
+                    "shell_command": "open -g tinycast://window-command/bottom-half"
                   }
                 ]
               },
@@ -357,7 +357,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "open -g raycast://extensions/raycast/window-management/top-half"
+                    "shell_command": "open -g tinycast://window-command/top-half"
                   }
                 ]
               }
